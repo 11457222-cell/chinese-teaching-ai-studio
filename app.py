@@ -1,0 +1,21 @@
+import streamlit as st
+st.set_page_config(page_title="真實情境聽說訓練器", page_icon="♫", layout="centered")
+st.title("♫ 真實情境聽說訓練器")
+st.caption("TOOL 06 · 情境對話、聽力理解與口說任務")
+with st.form("scenario"):
+    level = st.selectbox("學習者程度", ["初級（A1–A2）", "中級（B1–B2）", "高級（C1）"])
+    situation = st.text_input("生活情境", "在咖啡店點飲料")
+    target = st.text_input("目標詞彙／語法", "我要一杯……")
+    submit = st.form_submit_button("產生訓練材料")
+if submit:
+    st.subheader("情境對話（示範草稿）")
+    st.write(f"程度：{level}｜情境：{situation}")
+    st.markdown(f"**A：** 你好，請問你要什麼？  \n**B：** {target}，謝謝。  \n**A：** 好的，還需要別的嗎？  \n**B：** 不用了，謝謝。")
+    st.subheader("聽力理解題")
+    st.write("1. 對話發生在哪裡？")
+    st.write("2. 說話者想要什麼？")
+    st.subheader("口說任務")
+    st.write(f"兩人一組，角色扮演「{situation}」，至少使用一次目標語言：", target)
+    st.subheader("簡易口說評量規準")
+    st.table({"指標":["任務完成","詞彙／語法使用","表達清楚"],"觀察重點":["能完成溝通目的","能適當使用目標語言","語意容易理解"]})
+st.info("目前版本以模板產生教學草稿，尚未串接語音辨識或外部 AI API。教師可編輯對話與題目。")

@@ -1,6 +1,9 @@
 import streamlit as st
 
 st.set_page_config(page_title="漢字混淆診斷器", page_icon="字", layout="centered")
+st.markdown(
+    "[← 返回華語教學工具首頁](https://11457222-cell.github.io/chinese-teaching-ai-studio/)"
+)
 st.title("字 漢字混淆診斷器")
 st.caption("整理易混淆漢字的差異，並建立辨識與應用練習。")
 
